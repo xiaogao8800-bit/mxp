@@ -65,7 +65,7 @@ app.get('/api/products',async(req,res)=>{
     res.json(await db('products?select=*&active=eq.true&model=not.is.null&order=sort_order.asc'));
   } catch(error) { res.status(503).json({error:error.message}); }
 });
-const defaults={whatsappPhone:'85257147906',managerLabel:'Ashley',content:{},theme:{}};
+const defaults={whatsappLink:'https://wa.me/85293511831?s=p',whatsappPhone:'85293511831',managerLabel:'Ashley',content:{},theme:{}};
 async function readSettings(){
   const rows=await db('site_content?id=eq.store-settings&select=content');
   return {...defaults,...(rows[0]?.content||{}),content:{...defaults.content,...(rows[0]?.content?.content||{})},theme:{...defaults.theme,...(rows[0]?.content?.theme||{})}};
@@ -112,8 +112,11 @@ admin.post('/products',async(req,res)=>{
 admin.put('/settings',async(req,res)=>{
   try {
     const old=await readSettings(),input=req.body||{};
-    const settings={...old,whatsappPhone:String(input.whatsappPhone??old.whatsappPhone).replace(/[^0-9]/g,''),managerLabel:String(input.managerLabel??old.managerLabel).slice(0,80),content:{...old.content,...(input.content||{})},theme:{...old.theme,...(input.theme||{})}};
-    if(!settings.whatsappPhone) return res.status(400).json({error:'Enter a WhatsApp phone number with country code.'});
+    const whatsappLink=String(input.whatsappLink??old.whatsappLink??defaults.whatsappLink).trim();
+    let validWhatsAppLink=false;
+    try { const link=new URL(whatsappLink); validWhatsAppLink=link.protocol==='https:'&&link.hostname==='wa.me'&&/^\/[0-9]+$/.test(link.pathname)&&link.href.length<=300; } catch {}
+    if(!validWhatsAppLink) return res.status(400).json({error:'Enter a valid WhatsApp link, such as https://wa.me/85293511831?s=p.'});
+    const settings={...old,whatsappLink,whatsappPhone:String(input.whatsappPhone??old.whatsappPhone).replace(/[^0-9]/g,''),managerLabel:String(input.managerLabel??old.managerLabel).slice(0,80),content:{...old.content,...(input.content||{})},theme:{...old.theme,...(input.theme||{})}};
     const rows=await db('site_content?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify([{id:'store-settings',content:settings,updated_at:new Date().toISOString()}])});
     res.json(rows[0]?.content||settings);
   } catch(error) { res.status(400).json({error:error.message}); }
