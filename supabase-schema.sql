@@ -12,6 +12,19 @@ create table if not exists public.products (
 alter table public.products enable row level security;
 -- Access is through the server API using a server-only service role key.
 
+-- Reference catalogue fields used by filters, detail galleries and availability.
+alter table public.products add column if not exists model text;
+alter table public.products add column if not exists category text not null default '';
+alter table public.products add column if not exists concentration text not null default '';
+alter table public.products add column if not exists capacity text not null default '';
+alter table public.products add column if not exists in_stock boolean not null default true;
+alter table public.products add column if not exists image text not null default '';
+alter table public.products add column if not exists images jsonb not null default '[]'::jsonb;
+alter table public.products add column if not exists names jsonb not null default '{}'::jsonb;
+alter table public.products add column if not exists recent_adds30 integer not null default 0;
+alter table public.products add column if not exists tag text not null default '';
+create unique index if not exists products_code_unique on public.products (code);
+
 create table if not exists public.site_content (
   id text primary key,
   content jsonb not null default '{}'::jsonb,

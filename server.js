@@ -6,14 +6,18 @@ app.use(express.json({limit:'1mb'}));
 const root=path.dirname(fileURLToPath(import.meta.url));
 const supa=process.env.SUPABASE_URL;const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
 async function db(pathname,opts={}){if(!supa||!key)throw Error('Database is not configured');const r=await fetch(`${supa}/rest/v1/${pathname}`,{...opts,headers:{apikey:key,Authorization:`Bearer ${key}`,'Content-Type':'application/json',Prefer:'return=representation',...opts.headers}});let body=await r.text();if(!r.ok)throw Error(body||`Database request failed (${r.status})`);return body?JSON.parse(body):[]}
-app.get('/api/products',async(req,res)=>{try{res.json(await db('products?select=*&active=eq.true&order=sort_order.asc'))}catch(e){res.status(503).json({error:e.message})}});
-app.get('/api/site-content',async(req,res)=>{try{const rows=await db('site_content?select=content&id=eq.main&limit=1');res.json(rows[0]?.content||null)}catch(e){res.status(503).json({error:e.message})}});
-app.use('/api/admin',async(req,res,next)=>{if(!process.env.ADMIN_PASSWORD)return res.status(503).json({error:'Admin password is not configured'});if(req.get('x-admin-password')!==process.env.ADMIN_PASSWORD)return res.status(401).json({error:'密码不正确'});next()});
-app.get('/api/admin/site-content',async(req,res)=>{try{const rows=await db('site_content?select=content&id=eq.main&limit=1');res.json(rows[0]?.content||null)}catch(e){res.status(503).json({error:e.message})}});
-app.put('/api/admin/site-content',async(req,res)=>{try{const rows=await db('site_content?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({id:'main',content:req.body,updated_at:new Date().toISOString()})});res.json(rows[0]?.content||req.body)}catch(e){res.status(400).json({error:e.message})}});
-app.get('/api/admin/products',async(req,res)=>{try{res.json(await db('products?select=*&order=sort_order.asc'))}catch(e){res.status(503).json({error:e.message})}});
-app.post('/api/admin/products',async(req,res)=>{try{const rows=(Array.isArray(req.body[0])?req.body:[req.body]).map((p,i)=>({code:p[0],name:p[1],brand:p[2],size:p[3],price:Number(p[4]),sort_order:i,active:true}));res.status(201).json(await db('products',{method:'POST',body:JSON.stringify(rows)}))}catch(e){res.status(400).json({error:e.message})}});
-app.patch('/api/admin/products/:id',async(req,res)=>{try{const p=req.body;res.json(await db(`products?id=eq.${encodeURIComponent(req.params.id)}`,{method:'PATCH',body:JSON.stringify({code:p[0],name:p[1],brand:p[2],size:p[3],price:Number(p[4])})}))}catch(e){res.status(400).json({error:e.message})}});
-app.delete('/api/admin/products/:id',async(req,res)=>{try{await db(`products?id=eq.${encodeURIComponent(req.params.id)}`,{method:'DELETE'});res.status(204).end()}catch(e){res.status(400).json({error:e.message})}});
+let catalogSync;
+async function syncReferenceCatalog(){
+  if(!catalogSync)catalogSync=(async()=>{
+    const response=await fetch('https://parfummaker.com/api/products');
+    if(!response.ok)throw Error(`Reference catalog unavailable (${response.status})`);
+    const source=await response.json(),existing=await db('products?select=*&order=sort_order.asc'),byCode=new Map(existing.map(p=>[p.code,p]));
+    const rows=source.map((p,index)=>{const old=byCode.get(p.model);return{code:p.model,name:old?.name||p.names?.en||p.name||p.model,brand:old?.brand||p.brand||'',size:old?.size||`${p.capacity||''}${p.concentration?` · ${p.concentration}`:''}`.trim(),price:old?Number(old.price):Number(p.price)||0,active:p.active!==false,sort_order:index,model:p.model,category:p.category||'',concentration:p.concentration||'',capacity:p.capacity||'',in_stock:p.inStock!==false,image:p.image||'',images:Array.isArray(p.images)?p.images:[],names:p.names||{},recent_adds30:Number(p.recentAdds30)||0,tag:p.tag||''}});
+    await db('products?on_conflict=code',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});
+    console.log(`Reference catalog synchronized: ${source.length} products`);
+  })().catch(e=>{catalogSync=null;throw e});
+  return catalogSync;
+}
+app.get('/api/products',async(req,res)=>{try{await syncReferenceCatalog();res.json(await db('products?select=*&active=eq.true&order=sort_order.asc'))}catch(e){res.status(503).json({error:e.message})}});
 app.use(express.static(path.join(root,'dist')));app.use((req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 const port=process.env.PORT||3000;app.listen(port,'0.0.0.0',()=>console.log(`Store running on ${port}`));
