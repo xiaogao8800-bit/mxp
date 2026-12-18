@@ -52,7 +52,7 @@ async function syncReferenceCatalog() {
         capacity:p.capacity||'',in_stock:old?.in_stock??(p.inStock!==false),
         stock_quantity:old?.stock_quantity??null,description:old?.description||'',
         image:p.image||'',images:Array.isArray(p.images)?p.images:[],
-        names:p.names||{},recent_adds30:Number(p.recentAdds30)||0,tag:p.tag||''
+        names:{...(p.names||{}),...(old?.names||{}),display_code:old?.names?.display_code||p.model},recent_adds30:Number(p.recentAdds30)||0,tag:p.tag||''
       };
     });
     await db('products?on_conflict=code',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});

@@ -119,3 +119,6 @@
 .custom-product-form>button{justify-self:start;background:#233d32;color:#fff;border:0;padding:12px 18px}
 .admin-shell .setting-section>p{font-size:12px;color:#687269;line-height:1.6}
 @media(max-width:700px){.site header,.site main{max-width:100%}.admin-product-grid{grid-template-columns:1fr}.admin-product-grid .wide{grid-column:auto}.admin-product-head{flex-wrap:wrap}.admin-product-head>b{width:100%}}
+
+.admin-product-code{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:11px;color:#526156;white-space:nowrap}.admin-product-code input{width:112px!important;padding:8px 9px!important;color:#233d32!important;font-size:13px!important;font-weight:700!important}
+.site .floating-whatsapp{gap:11px;padding:18px 26px;font-size:15px;box-shadow:0 10px 28px #17291d38}.site .floating-whatsapp svg{width:23px;height:23px}@media(max-width:700px){.site .floating-whatsapp{right:14px;bottom:14px;padding:15px 21px;font-size:14px;gap:10px}.site .floating-whatsapp svg{width:21px;height:21px}.admin-product-code{width:100%;margin-right:0}}
