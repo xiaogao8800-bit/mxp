@@ -83,3 +83,15 @@
 .admin-row button{border:1px solid #dedbd1;background:#fff;padding:9px}
 .product-head{margin:0 0 14px}
 @media(max-width:700px){.admin-main{padding:24px 4% 50px}.admin-head{align-items:start;flex-direction:column}.setting-grid,.setting-cards{grid-template-columns:1fr}.admin-row{grid-template-columns:1fr 1fr}.setting-save{align-items:start;flex-direction:column}.admin-tabs button{padding:10px 9px;font-size:11px}}
+
+.site .floating-whatsapp{position:fixed;z-index:15;right:24px;bottom:22px;display:flex;align-items:center;gap:9px;padding:13px 17px;background:#237b50;color:#fff;text-decoration:none;border-radius:30px;box-shadow:0 8px 24px #17291d30;font-size:12px;letter-spacing:.15px}
+.site .floating-whatsapp svg{width:18px;height:18px}
+.site .floating-whatsapp:hover{background:#1e6944}
+.admin-shell .admin-row{grid-template-columns:58px minmax(120px,2fr) minmax(100px,1fr) 90px 90px 90px 62px}
+.admin-shell .admin-row input[type=checkbox]{width:auto;min-width:0}
+.admin-shell .admin-row label{font-size:10px;display:flex;align-items:center;gap:4px}
+.admin-shell .admin-row button{padding:8px}
+.admin-shell .setting-field span{display:flex;align-items:center;gap:8px}
+.admin-shell .setting-field input[type=color]{width:44px;height:36px}
+.admin-shell .admin-main>p{color:#59675c;font-size:12px}
+@media(max-width:700px){.site .floating-whatsapp{right:14px;bottom:14px;padding:12px 14px}.admin-shell .admin-row{grid-template-columns:45px 1fr 1fr}.admin-shell .admin-row label{font-size:10px}}
