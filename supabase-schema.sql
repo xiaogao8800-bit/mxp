@@ -11,3 +11,11 @@ create table if not exists public.products (
 );
 alter table public.products enable row level security;
 -- Access is through the server API using a server-only service role key.
+
+create table if not exists public.site_content (
+  id text primary key,
+  content jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.site_content enable row level security;
+grant select, insert, update, delete on public.site_content to service_role;
