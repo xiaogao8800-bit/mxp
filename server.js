@@ -1,10 +1,10 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { timingSafeEqual } from 'node:crypto';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
 
 const app=express();
-app.use(express.json({limit:'1mb'}));
+app.use(express.json({limit:'8mb'}));
 const root=path.dirname(fileURLToPath(import.meta.url));
 const supa=process.env.SUPABASE_URL;
 const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -50,6 +50,7 @@ async function syncReferenceCatalog() {
         active:old?.active??(p.active!==false),sort_order:old?.sort_order??index,
         model:p.model,category:p.category||'',concentration:p.concentration||'',
         capacity:p.capacity||'',in_stock:old?.in_stock??(p.inStock!==false),
+        stock_quantity:old?.stock_quantity??null,description:old?.description||'',
         image:p.image||'',images:Array.isArray(p.images)?p.images:[],
         names:p.names||{},recent_adds30:Number(p.recentAdds30)||0,tag:p.tag||''
       };
@@ -78,17 +79,20 @@ admin.get('/products',async(req,res)=>{
   try { await syncReferenceCatalog();res.json(await db('products?select=*&model=not.is.null&order=sort_order.asc')); }
   catch(error) { res.status(503).json({error:error.message}); }
 });
-const fields=['name','brand','size','price','active','in_stock','category','concentration','capacity','image','images','names','tag'];
+const fields=['name','brand','size','price','active','in_stock','stock_quantity','description','category','concentration','capacity','image','images','names','tag'];
 function cleanProduct(input) {
   const result={};
   for(const field of fields) if(input[field]!==undefined) result[field]=input[field];
   if(result.price!==undefined) result.price=Number(result.price);
+  if(result.stock_quantity!==undefined) result.stock_quantity=result.stock_quantity===''||result.stock_quantity===null?null:Number(result.stock_quantity);
   return result;
 }
 admin.patch('/products/:code',async(req,res)=>{
   try {
     const patch=cleanProduct(req.body||{});
     if(patch.price!==undefined&&(!Number.isFinite(patch.price)||patch.price<0)) return res.status(400).json({error:'Enter a valid non-negative price.'});
+    if(patch.stock_quantity!==undefined&&patch.stock_quantity!==null&&(!Number.isInteger(patch.stock_quantity)||patch.stock_quantity<0)) return res.status(400).json({error:'Enter a non-negative whole number for inventory.'});
+    if(patch.stock_quantity!==undefined) patch.in_stock=patch.stock_quantity===null||patch.stock_quantity>0;
     const rows=await db('products?code=eq.'+encodeURIComponent(req.params.code),{method:'PATCH',body:JSON.stringify(patch)});
     if(!rows.length) return res.status(404).json({error:'Product not found.'});
     res.json(rows[0]);
@@ -101,12 +105,39 @@ admin.post('/products',async(req,res)=>{
     const product=cleanProduct(body);
     if(!product.name||!product.brand) return res.status(400).json({error:'Product name and brand are required.'});
     if(!Number.isFinite(product.price)||product.price<0) return res.status(400).json({error:'Enter a valid non-negative price.'});
+    if(product.stock_quantity===undefined) product.stock_quantity=0;
+    if(product.stock_quantity!==null&&(!Number.isInteger(product.stock_quantity)||product.stock_quantity<0)) return res.status(400).json({error:'Enter a non-negative whole number for inventory.'});
+    if(product.stock_quantity!==null) product.in_stock=product.stock_quantity>0;
     const existing=await db('products?select=code&code=eq.'+encodeURIComponent(code));
     if(existing.length) return res.status(409).json({error:'That product code is already in use.'});
     const order=await db('products?select=sort_order&order=sort_order.desc&limit=1');
-    const created={code,model:code,active:true,in_stock:true,sort_order:(order[0]?.sort_order||0)+1,category:'',concentration:'',capacity:'',image:'',images:[],names:{},tag:'',...product};
+    const created={code,model:code,active:true,in_stock:true,stock_quantity:0,description:'',sort_order:(order[0]?.sort_order||0)+1,category:'',concentration:'',capacity:'',image:'',images:[],names:{},tag:'',...product};
     const rows=await db('products',{method:'POST',body:JSON.stringify(created)});
     res.status(201).json(rows[0]);
+  } catch(error) { res.status(400).json({error:error.message}); }
+});
+const imageTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+let imageBucketReady;
+async function ensureImageBucket(){
+  if(!imageBucketReady) imageBucketReady=(async()=>{
+    const response=await fetch(supa+'/storage/v1/bucket',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({id:'product-images',name:'product-images',public:true,file_size_limit:5*1024*1024,allowed_mime_types:Object.keys(imageTypes)})});
+    if(!response.ok){const message=await response.text();if(response.status!==409&&!/already exists/i.test(message))throw Error(message||'Could not create the product image storage bucket.');}
+  })().catch(error=>{imageBucketReady=null;throw error});
+  await imageBucketReady;
+}
+admin.post('/uploads',async(req,res)=>{
+  try {
+    const {type,data}=req.body||{},extension=imageTypes[type];
+    if(!extension||typeof data!=='string'||!/^[A-Za-z0-9+/]*={0,2}$/.test(data)) return res.status(400).json({error:'Choose a valid JPEG, PNG or WebP image.'});
+    const bytes=Buffer.from(data,'base64');
+    if(!bytes.length||bytes.length>5*1024*1024) return res.status(413).json({error:'Images must be 5 MB or smaller.'});
+    const signature=type==='image/jpeg'?bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff:type==='image/png'?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP';
+    if(!signature) return res.status(400).json({error:'The selected file is not a valid image.'});
+    await ensureImageBucket();
+    const objectPath='products/'+randomUUID()+'.'+extension;
+    const response=await fetch(supa+'/storage/v1/object/product-images/'+objectPath,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':type,'x-upsert':'true','cache-control':'3600'},body:bytes});
+    if(!response.ok) throw Error(await response.text()||'Could not upload image.');
+    res.status(201).json({url:supa+'/storage/v1/object/public/product-images/'+objectPath});
   } catch(error) { res.status(400).json({error:error.message}); }
 });
 admin.put('/settings',async(req,res)=>{

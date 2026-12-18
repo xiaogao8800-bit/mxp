@@ -95,3 +95,27 @@
 .admin-shell .setting-field input[type=color]{width:44px;height:36px}
 .admin-shell .admin-main>p{color:#59675c;font-size:12px}
 @media(max-width:700px){.site .floating-whatsapp{right:14px;bottom:14px;padding:12px 14px}.admin-shell .admin-row{grid-template-columns:45px 1fr 1fr}.admin-shell .admin-row label{font-size:10px}}
+
+.site{font-size:var(--body-size)}
+.site header,.site main{max-width:var(--page-width);margin-left:auto;margin-right:auto}
+.site header{background:var(--nav-bg)}
+.site .hero{background:var(--hero-bg)}
+.site .catalog{background:var(--catalog-bg)}
+.site .story{background:var(--story-bg)}
+.site footer{background:var(--footer-bg)}
+.site .product-image{border-radius:var(--card-radius)}
+.site button,.site .cta,.site .bag{border-radius:var(--button-radius)}
+.admin-products{display:grid;gap:14px}
+.admin-product{background:#fff;border:1px solid #e5e2d9;padding:16px;margin:12px 0}
+.admin-product-head{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #e8e5dc}
+.admin-product-head>b{font-size:13px;margin-right:auto}
+.admin-product-head button{background:#233d32;color:#fff;border:0;padding:10px 14px}
+.admin-toggle{display:flex;align-items:center;gap:7px;font-size:11px;color:#526156}
+.admin-toggle input{width:auto!important}
+.admin-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:14px}
+.admin-product-grid .wide{grid-column:1/-1}
+.admin-image-preview{width:110px;height:120px;object-fit:cover;background:#eeeae0;border:1px solid #dedbd1}
+.admin-product input[type=file],.custom-product-form input[type=file]{padding:8px;background:#faf9f5}
+.custom-product-form>button{justify-self:start;background:#233d32;color:#fff;border:0;padding:12px 18px}
+.admin-shell .setting-section>p{font-size:12px;color:#687269;line-height:1.6}
+@media(max-width:700px){.site header,.site main{max-width:100%}.admin-product-grid{grid-template-columns:1fr}.admin-product-grid .wide{grid-column:auto}.admin-product-head{flex-wrap:wrap}.admin-product-head>b{width:100%}}

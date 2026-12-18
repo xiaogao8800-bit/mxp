@@ -18,6 +18,10 @@ alter table public.products add column if not exists category text not null defa
 alter table public.products add column if not exists concentration text not null default '';
 alter table public.products add column if not exists capacity text not null default '';
 alter table public.products add column if not exists in_stock boolean not null default true;
+alter table public.products add column if not exists stock_quantity integer;
+alter table public.products drop constraint if exists products_stock_quantity_nonnegative;
+alter table public.products add constraint products_stock_quantity_nonnegative check (stock_quantity is null or stock_quantity >= 0);
+alter table public.products add column if not exists description text not null default '';
 alter table public.products add column if not exists image text not null default '';
 alter table public.products add column if not exists images jsonb not null default '[]'::jsonb;
 alter table public.products add column if not exists names jsonb not null default '{}'::jsonb;
