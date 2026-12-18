@@ -12,5 +12,5 @@ app.get('/api/admin/products',async(req,res)=>{try{res.json(await db('products?s
 app.post('/api/admin/products',async(req,res)=>{try{const rows=(Array.isArray(req.body[0])?req.body:[req.body]).map((p,i)=>({code:p[0],name:p[1],brand:p[2],size:p[3],price:Number(p[4]),sort_order:i,active:true}));res.status(201).json(await db('products',{method:'POST',body:JSON.stringify(rows)}))}catch(e){res.status(400).json({error:e.message})}});
 app.patch('/api/admin/products/:id',async(req,res)=>{try{const p=req.body;res.json(await db(`products?id=eq.${encodeURIComponent(req.params.id)}`,{method:'PATCH',body:JSON.stringify({code:p[0],name:p[1],brand:p[2],size:p[3],price:Number(p[4])})}))}catch(e){res.status(400).json({error:e.message})}});
 app.delete('/api/admin/products/:id',async(req,res)=>{try{await db(`products?id=eq.${encodeURIComponent(req.params.id)}`,{method:'DELETE'});res.status(204).end()}catch(e){res.status(400).json({error:e.message})}});
-app.use(express.static(path.join(root,'dist')));app.get('*',(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
+app.use(express.static(path.join(root,'dist')));app.use((req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 const port=process.env.PORT||3000;app.listen(port,'0.0.0.0',()=>console.log(`Store running on ${port}`));
