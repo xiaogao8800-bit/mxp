@@ -18,6 +18,6 @@ async function syncReferenceCatalog(){
   })().catch(e=>{catalogSync=null;throw e});
   return catalogSync;
 }
-app.get('/api/products',async(req,res)=>{try{await syncReferenceCatalog();res.json(await db('products?select=*&active=eq.true&order=sort_order.asc'))}catch(e){res.status(503).json({error:e.message})}});
+app.get('/api/products',async(req,res)=>{try{await syncReferenceCatalog();res.json(await db('products?select=*&active=eq.true&model=not.is.null&order=sort_order.asc'))}catch(e){res.status(503).json({error:e.message})}});
 app.use(express.static(path.join(root,'dist')));app.use((req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 const port=process.env.PORT||3000;app.listen(port,'0.0.0.0',()=>console.log(`Store running on ${port}`));
