@@ -225,3 +225,36 @@
 .site .main-nav a:hover{color:var(--accent)}
 @media(max-width:900px){.site .main-nav{gap:13px;font-size:11px}}
 @media(max-width:600px){.site .main-nav{display:none}}
+
+/* Single-line swipeable brand filters */
+.site .filters>.brand-filter-row{align-items:center}
+.site .brand-filter-row .chips{display:flex;flex-wrap:nowrap;flex:1;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.site .brand-filter-row .chips::-webkit-scrollbar{display:none}
+.site .brand-filter-row .chips button{flex:0 0 auto;white-space:nowrap}
+.site .product-name-row{display:flex;align-items:baseline;gap:5px;min-width:0}
+.site .product-code{flex:0 0 auto}
+.site .product-name-row .product-title{flex:1 1 auto;width:auto;min-width:24px}
+.site .product-name-row .product-title h3{min-height:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site .product-name-row .meta{flex:0 1 auto;max-width:48%;min-width:0;margin:0;color:#454545;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site .floating-whatsapp{gap:18px!important;padding:29px 46px!important;font-size:22px!important;box-shadow:0 12px 34px #17291d48}
+.site .floating-whatsapp svg{width:34px!important;height:34px!important}
+@media(max-width:700px){
+ .site .brand-filter-row{gap:10px;flex-direction:row;align-items:center}
+ .site .brand-filter-row>span{width:46px;flex:0 0 46px;padding-top:0}
+ .site .brand-filter-row .chips{padding-bottom:5px}
+ .site .product-name-row{gap:4px}
+ .site .product-code{font-size:11px}
+ .site .product-name-row .product-title{min-width:20px}
+ .site .product-name-row .product-title h3{font-size:12px}
+ .site .product-name-row .meta{max-width:46%;font-size:10px}
+ .site .floating-whatsapp{right:12px!important;bottom:88px!important;gap:13px!important;padding:23px 31px!important;font-size:20px!important}
+ .site .floating-whatsapp svg{width:31px!important;height:31px!important}
+}
+@media(max-width:370px){
+ .site .product-name-row{gap:3px}
+ .site .product-code{font-size:10px}
+ .site .product-name-row .product-title h3{font-size:11px}
+ .site .product-name-row .meta{max-width:43%;font-size:9px}
+ .site .floating-whatsapp{padding:20px 25px!important;font-size:18px!important}
+ .site .floating-whatsapp svg{width:28px!important;height:28px!important}
+}
