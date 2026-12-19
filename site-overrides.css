@@ -122,3 +122,18 @@
 
 .admin-product-code{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:11px;color:#526156;white-space:nowrap}.admin-product-code input{width:112px!important;padding:8px 9px!important;color:#233d32!important;font-size:13px!important;font-weight:700!important}
 .site .floating-whatsapp{gap:13px;padding:22px 34px;font-size:17px;box-shadow:0 10px 30px #17291d3d}.site .floating-whatsapp svg{width:27px;height:27px}@media(max-width:700px){.site .floating-whatsapp{right:14px;bottom:14px;padding:18px 26px;font-size:16px;gap:11px}.site .floating-whatsapp svg{width:24px;height:24px}.admin-product-code{width:100%;margin-right:0}}
+
+.site .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .buy{gap:8px;flex-wrap:wrap}
+.site .buy>b{font-size:16px;font-weight:700}
+.site .buy>b small{font-size:11px;font-weight:600}
+.site .card-stepper{height:36px;flex-shrink:0}
+.site .card-stepper button{width:30px;height:34px}
+.site .card-stepper button svg{width:16px;height:16px;stroke-width:2.5}
+.site .card-stepper input{width:32px;font-size:14px;font-weight:700}
+.site .buy>button{font-size:13px;font-weight:700;gap:7px;padding:8px 2px;white-space:nowrap}
+.site .buy>button svg{width:17px;height:17px;stroke-width:2.5}
+.site .detail-qty button{width:38px;height:38px}
+.site .detail-qty button svg{width:18px;height:18px;stroke-width:2.5}
+.site .detail-qty input{font-size:14px;font-weight:700}
+.site .detail-info>.send{font-size:14px;font-weight:700}
