@@ -218,3 +218,10 @@
  .site .mobile-order-bar{padding-left:11px;padding-right:11px}
  .site .mobile-order-bar>button{padding:12px 13px;font-size:12px}
 }
+
+/* Reference navigation and responsive hero */
+.site .main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.4vw,36px);margin:0 auto;color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap}
+.site .main-nav a{text-decoration:none}
+.site .main-nav a:hover{color:var(--accent)}
+@media(max-width:900px){.site .main-nav{gap:13px;font-size:11px}}
+@media(max-width:600px){.site .main-nav{display:none}}
