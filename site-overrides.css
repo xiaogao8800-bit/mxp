@@ -497,3 +497,14 @@
  .site .product-name-row .product-title h3{font-size:clamp(17px,4.7vw,22px)}
  .site .product-name-row .meta{font-size:clamp(12px,3.4vw,15px)}
 }
+
+
+/* Keep the product name and size/scent details together in natural reading order. */
+.site .product-name-row{display:block;line-height:1.35}
+.site .product-name-row .product-title{display:inline!important;width:auto;vertical-align:baseline;flex:none}
+.site .product-name-row .product-title h3{display:inline;margin:0 8px 0 0;white-space:normal;font-size:clamp(18px,2.3vw,25px);line-height:1.25}
+.site .product-name-row .meta{display:inline;min-height:0;white-space:nowrap;font-size:clamp(12px,1.4vw,16px);line-height:1.25}
+@media(max-width:700px){
+ .site .product-name-row .product-title h3{font-size:clamp(15px,4vw,19px)}
+ .site .product-name-row .meta{font-size:clamp(10px,2.5vw,12px)}
+}
