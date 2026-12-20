@@ -812,3 +812,18 @@
  .site .overlay .line>div button{width:30px;height:36px}
  .site .overlay .line input{width:30px;font-size:16px}
 }
+
+
+/* Keep the larger order drawer visible beside the homepage, and let its surface sit above floating contact controls. */
+.site .overlay{z-index:40}
+.site .overlay aside{width:min(80vw,1100px);max-width:calc(100vw - 180px);min-width:min(520px,calc(100vw - 180px))}
+@media(max-width:900px){
+ .site .overlay aside{width:min(90vw,760px);max-width:calc(100vw - 32px);min-width:0}
+}
+@media(max-width:480px){
+ .site .overlay aside{width:90vw;max-width:calc(100vw - 24px)}
+}
+
+/* Keep the service and catalogue headings on a single line at all screen sizes. */
+.site .service article h3{font-size:clamp(18px,2.1vw,30px);line-height:1.15;white-space:nowrap;letter-spacing:0}
+.site .catalog .section-head h2{font-size:clamp(24px,3vw,44px);line-height:1.15;white-space:nowrap}
