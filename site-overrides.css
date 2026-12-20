@@ -508,3 +508,233 @@
  .site .product-name-row .product-title h3{font-size:clamp(15px,4vw,19px)}
  .site .product-name-row .meta{font-size:clamp(10px,2.5vw,12px)}
 }
+
+
+/* Confirmed oversized typography and header scale; preserve layout and commerce state. */
+.site{font-size:calc(var(--body-size,13px) + var(--body-size,13px))}
+.site .ribbon{height:auto;min-height:60px;padding:16px 12px;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:2px}
+.site header{height:clamp(176px,25vw,310px);min-height:clamp(176px,25vw,310px);padding:0 28px 0 32px;position:sticky;top:0;z-index:5}
+.site .logo{gap:22px;font-size:48px;letter-spacing:0}
+.site .logo>b{width:128px;height:128px;font-size:78px}
+.site .logo>span{font-size:48px;line-height:1.2}
+.site .logo small{margin-top:10px;font-size:32px;letter-spacing:3px}
+.site .language-list{position:absolute;left:40.3%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;margin:0}
+.site .language-list button{min-width:100px;height:186px;padding:0 10px;border:0;border-radius:44px;font-size:50px;font-weight:700}
+.site .language-list button.active{min-width:180px;background:#eee8d9;color:var(--accent);font-weight:800}
+.site .bag{position:relative;width:180px;height:260px;flex:0 0 180px;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent}
+.site .bag svg{width:150px;height:150px;stroke-width:4.6}
+.site .bag i{position:absolute;top:-18px;right:-24px;width:144px;height:144px;display:grid;place-items:center;padding:0;border-radius:50%;background:#0a0c0b;color:#fff;font-size:68px;font-weight:900;font-style:normal;line-height:1}
+.site .service{grid-template-columns:repeat(3,minmax(0,1fr));padding:36px 6% 30px}
+.site .service article{min-width:0;padding:14px 10px}
+.site .service article:first-child{padding-left:0}
+.site .service small{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:2.8px;color:#756b4b}
+.site .service h3{font-size:50px;font-weight:800;line-height:1.2;margin:22px 0 14px}
+.site .service p{max-width:none;margin:0;font-size:32px;font-weight:600;line-height:1.35;color:#555b54}
+.site .service article:first-child p{font-size:24px}
+.site .catalog{padding:72px 8% 80px}
+.site .section-head{gap:30px;align-items:end;margin-bottom:34px}
+.site .eyebrow{font-size:28px;font-weight:800;letter-spacing:3px;line-height:1.25;color:#756b4b}
+.site .section-head h2{font-size:84px;font-weight:900;line-height:1.12;margin:22px 0 24px}
+.site .section-head p{font-size:36px;font-weight:600;line-height:1.4;color:#555b54;max-width:920px}
+.site .min-order{padding:26px 28px;font-size:24px;font-weight:700;line-height:1.3}
+.site .min-order b{font-size:46px;font-weight:800;margin-top:14px}
+.site .search{height:112px;max-width:810px;gap:22px;padding:0 28px;border:4px solid var(--green)}
+.site .search>svg{width:42px;height:42px;stroke-width:3}
+.site .search input{font-size:32px;font-weight:800}
+.site .search input::placeholder{font-weight:800}
+.site .search kbd{font-size:22px;font-weight:800}
+.site .filter-row{gap:24px;padding:28px 0 30px}
+.site .filter-row>span{width:100px;padding-top:20px;font-size:36px;font-weight:800;letter-spacing:.3px}
+.site .chips{gap:14px}
+.site .chips button{min-height:104px;padding:20px 30px;font-size:38px;font-weight:700}
+.site .chips button.active{font-weight:900}
+.site .filter-controls{gap:24px;padding:24px 0}
+.site .filter-controls label{gap:16px;font-size:20px;font-weight:800}
+.site .filter-controls select{min-height:72px;padding:14px 20px;font-size:20px;font-weight:700}
+.site .filter-bottom{padding:22px 0;font-size:20px;font-weight:700}
+.site .product-image .stock{display:none!important}
+.site .product-image .product-brand-badge{position:absolute;z-index:3;top:16px;left:16px;right:auto;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:12px 18px;border-radius:12px;background:#fffdf8;color:#20382f;font:800 22px/1.2 var(--body-font);letter-spacing:0}
+.site .product-image .photo-count{top:auto;right:auto;bottom:16px;left:16px;padding:12px 16px;border-radius:22px;background:#fffdf2;color:#333;font-size:20px;font-weight:700;letter-spacing:0}
+.site .product-info{padding:clamp(18px,2.5vw,30px)}
+.site .product-name-row{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:10px 14px;line-height:1.2}
+.site .product-name-row .product-code{grid-column:1;grid-row:1;align-self:baseline;color:#20382f;font-size:32px;font-weight:900;line-height:1.1;white-space:nowrap}
+.site .product-name-row .product-title{grid-column:2;grid-row:1;display:block!important;width:auto;min-width:0;flex:none;vertical-align:baseline}
+.site .product-name-row .product-title h3{display:block;margin:0;min-height:0;color:#191919;font-size:48px;font-weight:900;line-height:1.15;white-space:normal}
+.site .product-name-row .meta{grid-column:1/-1;grid-row:2;display:block;min-height:0;margin-top:4px;color:#555b54;font-size:36px;font-weight:600;line-height:1.3;white-space:normal}
+.site .buy{gap:16px;margin-top:24px}
+.site .buy>b{font-size:80px;font-weight:900;line-height:1.05}
+.site .card-stepper{height:100px;border-width:3px}
+.site .card-stepper input{font-size:52px;font-weight:700}
+.site .buy>button{min-height:100px;padding:0 26px;font-size:50px;font-weight:800}
+.site .buy>button svg{width:44px;height:44px;stroke-width:3}
+.site .pagination{gap:40px;margin-top:70px;font-size:20px}
+.site .pagination button{padding:20px 28px;font-size:20px}
+.site .shipping .eyebrow,.site .story .eyebrow{font-size:28px}
+.site .shipping h2{font-size:96px;line-height:1.12}
+.site .shipping>div>p,.site .story>p{font-size:24px;line-height:1.6;font-weight:600}
+.site .ship-list{gap:22px;margin-top:40px;font-size:20px}
+.site .ship-list svg{width:30px;height:30px}
+.site .tier{min-height:220px;padding:36px}
+.site .tier small{font-size:20px}
+.site .tier>b{font-size:64px}
+.site .tier>span{font-size:22px}
+.site .story h2{font-size:90px;line-height:1.12}
+.site .story>a,.site .cta{font-size:22px}
+.site footer{gap:30px;padding:48px 7%;font-size:20px}
+.site footer .logo{font-size:30px}
+.site footer .logo>b{font-size:56px}
+.site footer .logo small{font-size:18px}
+.site footer p{font-size:22px;line-height:1.5}
+.site footer>span,.site footer>a{font-size:18px;font-weight:700}
+.site .floating-whatsapp{gap:24px;padding:30px 44px;font-size:34px;font-weight:800}
+.site .floating-whatsapp svg{width:54px;height:54px;stroke-width:2.8}
+.site .mobile-order-bar{min-height:150px;padding:24px 28px calc(24px + env(safe-area-inset-bottom))}
+.site .mobile-order-copy{gap:10px;font-size:24px;line-height:1.3}
+.site .mobile-order-copy b{font-size:26px;font-weight:800}
+.site .mobile-order-copy span{font-size:20px}
+.site .mobile-order-bar>button{min-height:82px;padding:0 34px;font-size:24px;font-weight:800}
+.site .detail-brandline{font-size:26px}
+.site .detail-info h2{font-size:80px}
+.site .detail-meta-grid{font-size:32px;line-height:1.5}
+.site .detail-meta-grid small,.site .detail-meta-grid span{font-size:28px}
+.site .detail-description{font-size:28px}
+.site .detail-price-line>span{font-size:26px}
+.site .detail-price-line>b{font-size:68px}
+.site .detail-stock{font-size:30px}
+.site .detail-qty>span{font-size:28px}
+.site .detail-qty button{width:90px;height:90px}
+.site .detail-qty button svg{width:36px;height:36px}
+.site .detail-qty input{font-size:40px;width:110px}
+.site .detail-info>.detail-add{height:100px;font-size:40px}
+.site .detail-note{font-size:26px}
+.site .manager-link{font-size:24px}
+.site .manager-link small{font-size:22px}
+.site .overlay aside{width:min(1100px,100%);padding:clamp(36px,5vw,72px)}
+.site .overlay aside>.eyebrow{font-size:30px}
+.site .overlay h2{font-size:clamp(72px,12vw,156px);line-height:1.05}
+.site .overlay aside>p{font-size:38px}
+.site .overlay .line{gap:24px;padding:36px 0;font-size:40px}
+.site .overlay .line>img,.site .overlay .line>.line-preview-fallback{width:120px;height:132px}
+.site .overlay .line>span{font-size:38px}
+.site .overlay .line small{font-size:28px}
+.site .overlay .line>div button{width:72px;height:72px;font-size:32px}
+.site .overlay .line input{width:60px;font-size:34px}
+.site .overlay .line .remove{width:60px;height:60px}
+.site .overlay .line .remove svg{width:34px;height:34px}
+.site .overlay .clear-order{font-size:32px}
+.site .overlay .subtotal{padding:30px 0;font-size:34px}
+.site .overlay .subtotal b{font-size:38px}
+.site .overlay .subtotal.grand{display:none!important}
+.site .overlay .send{min-height:110px;font-size:34px}
+.site .overlay .send svg{width:42px;height:42px}
+.site .overlay .disclosure-toggle{min-height:96px;margin-top:30px;padding:24px 0;font-size:34px}
+.site .overlay .aside-note{font-size:28px}
+@media(max-width:900px){
+ .site header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;gap:10px 14px;height:auto;min-height:clamp(190px,25vw,260px);padding:14px 18px 18px}
+ .site .logo{grid-column:1;grid-row:1;gap:12px}
+ .site .logo>b{width:clamp(78px,11.5vw,96px);height:clamp(78px,11.5vw,96px);font-size:clamp(50px,9vw,68px)}
+ .site .logo>span{font-size:clamp(24px,3.8vw,32px)}
+ .site .logo small{margin-top:6px;font-size:clamp(16px,2.4vw,20px);letter-spacing:2px}
+ .site .language-list{position:static;transform:none;grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:center;width:100%;gap:clamp(4px,1vw,10px);margin:0}
+ .site .language-list button{flex:0 1 auto;min-width:clamp(64px,9vw,84px);height:clamp(64px,9vw,84px);padding:0 8px;border-radius:20px;font-size:clamp(22px,3.5vw,30px)}
+ .site .language-list button.active{min-width:clamp(94px,13vw,122px)}
+ .site .bag{grid-column:2;grid-row:1;width:clamp(96px,14vw,126px);height:clamp(96px,14vw,126px);flex-basis:clamp(96px,14vw,126px)}
+ .site .bag svg{width:clamp(70px,9vw,84px);height:clamp(70px,9vw,84px);stroke-width:4}
+ .site .bag i{top:-8px;right:-12px;width:clamp(52px,8vw,72px);height:clamp(52px,8vw,72px);font-size:clamp(24px,3.3vw,30px)}
+ .site .ribbon{min-height:52px;padding:14px 10px;font-size:16px}
+ .site .service{grid-template-columns:1fr;padding:20px 6% 12px}
+ .site .service article,.site .service article:first-child{padding:18px 0;border-right:0;border-bottom:2px solid var(--line)}
+ .site .service article:last-child{border-bottom:0}
+ .site .service small{font-size:clamp(18px,3.4vw,24px)}
+ .site .service h3{font-size:clamp(28px,6vw,42px);margin:14px 0 8px}
+ .site .service p{font-size:clamp(20px,4.8vw,26px)}
+ .site .service article:first-child p{font-size:clamp(18px,4.4vw,24px)}
+ .site .catalog{padding:44px 6% 60px}
+ .site .eyebrow{font-size:clamp(20px,3.4vw,28px)}
+ .site .section-head{display:block;margin-bottom:26px}
+ .site .section-head h2{font-size:clamp(42px,7.2vw,64px);margin:16px 0}
+ .site .section-head p{font-size:clamp(20px,3.4vw,28px)}
+ .site .min-order{display:inline-block;margin-top:18px;padding:18px 22px;font-size:20px}
+ .site .min-order b{font-size:32px}
+ .site .search{height:76px;padding:0 18px;border-width:3px}
+ .site .search>svg{width:30px;height:30px}
+ .site .search input{font-size:24px}
+ .site .search kbd{font-size:16px}
+ .site .filter-row{gap:14px;padding:20px 0}
+ .site .filter-row>span{width:auto;padding-top:8px;font-size:26px}
+ .site .chips{gap:8px}
+ .site .chips button{min-height:70px;padding:14px 20px;font-size:26px}
+ .site .filter-controls{gap:14px;padding:18px 0;flex-wrap:wrap}
+ .site .filter-controls label{flex:1 1 100%;font-size:18px}
+ .site .filter-controls select{min-height:58px;font-size:18px}
+ .site .filter-bottom{padding:16px 0;font-size:16px}
+ .site .product-info{padding:14px}
+ .site .product-image .product-brand-badge{top:10px;left:10px;padding:8px 11px;border-radius:9px;font-size:16px}
+ .site .product-image .photo-count{bottom:10px;left:10px;padding:8px 10px;font-size:16px}
+ .site .product-name-row{grid-template-columns:max-content minmax(0,1fr);gap:6px 7px}
+ .site .product-name-row .product-code{font-size:clamp(16px,4.5vw,22px)}
+ .site .product-name-row .product-title h3{font-size:clamp(18px,5.5vw,28px)}
+ .site .product-name-row .meta{font-size:clamp(18px,4.4vw,24px)}
+ .site .buy{gap:10px;margin-top:16px}
+ .site .buy>b{font-size:clamp(28px,7.5vw,40px)}
+ .site .card-stepper{height:70px}
+ .site .card-stepper input{font-size:32px}
+ .site .buy>button{min-height:70px;padding:0 12px;font-size:clamp(20px,5.4vw,28px)}
+ .site .buy>button svg{width:28px;height:28px}
+ .site .shipping .eyebrow,.site .story .eyebrow{font-size:22px}
+ .site .shipping h2{font-size:clamp(46px,10vw,68px)}
+ .site .shipping>div>p,.site .story>p{font-size:20px}
+ .site .ship-list{font-size:18px}
+ .site .ship-list svg{width:24px;height:24px}
+ .site .tier{min-height:160px;padding:22px}
+ .site .tier>b{font-size:44px}
+ .site .tier small,.site .tier>span{font-size:18px}
+ .site .story h2{font-size:clamp(46px,10vw,68px)}
+ .site footer{gap:18px;padding:34px 6%;font-size:18px}
+ .site footer .logo{font-size:24px}
+ .site footer .logo>b{font-size:44px}
+ .site footer .logo small{font-size:16px}
+ .site footer p{font-size:20px}
+ .site footer>span,.site footer>a{font-size:16px}
+ .site .floating-whatsapp{right:14px;bottom:calc(120px + env(safe-area-inset-bottom));gap:16px;padding:20px 26px;font-size:clamp(22px,4.2vw,32px)}
+ .site .floating-whatsapp svg{width:42px;height:42px}
+ .site .mobile-order-bar{min-height:120px;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+ .site .mobile-order-copy{gap:8px;font-size:20px}
+ .site .mobile-order-copy b{font-size:22px}
+ .site .mobile-order-copy span{font-size:18px}
+ .site .mobile-order-bar>button{min-height:68px;padding:0 20px;font-size:20px}
+ .site .detail-modal{max-height:calc(100dvh - 20px);overflow:auto}
+ .site .detail-info h2{font-size:clamp(40px,9vw,58px)}
+ .site .detail-meta-grid{font-size:22px}
+ .site .detail-meta-grid small,.site .detail-meta-grid span{font-size:20px}
+ .site .detail-description{font-size:20px}
+ .site .detail-price-line>span{font-size:20px}
+ .site .detail-price-line>b{font-size:clamp(40px,10vw,58px)}
+ .site .detail-qty>span{font-size:22px}
+ .site .detail-qty button{width:58px;height:58px}
+ .site .detail-qty button svg{width:28px;height:28px}
+ .site .detail-qty input{font-size:28px;width:84px}
+ .site .detail-info>.detail-add{height:72px;font-size:28px}
+ .site .detail-note,.site .manager-link{font-size:20px}
+ .site .manager-link small{font-size:18px}
+ .site .overlay aside{width:100%;max-height:100dvh;overflow:auto;padding:36px 24px}
+ .site .overlay h2{font-size:clamp(52px,13vw,82px);margin:20px 0}
+ .site .overlay aside>.eyebrow{font-size:24px}
+ .site .overlay aside>p{font-size:26px}
+ .site .overlay .line{display:grid;grid-template-columns:84px minmax(0,1fr) 140px 42px;gap:12px;padding:24px 0;font-size:26px}
+ .site .overlay .line>img,.site .overlay .line>.line-preview-fallback{width:84px;height:96px}
+ .site .overlay .line>span{font-size:24px}
+ .site .overlay .line small{font-size:18px}
+ .site .overlay .line>div{gap:6px}
+ .site .overlay .line>div button{width:40px;height:46px;font-size:22px}
+ .site .overlay .line input{width:34px;font-size:22px}
+ .site .overlay .line .remove{width:40px;height:40px}
+ .site .overlay .clear-order{font-size:24px}
+ .site .overlay .subtotal{padding:22px 0;font-size:26px}
+ .site .overlay .subtotal b{font-size:28px}
+ .site .overlay .subtotal.grand{display:none!important}
+ .site .overlay .send{min-height:76px;font-size:24px}
+ .site .overlay .send svg{width:32px;height:32px}
+ .site .overlay .disclosure-toggle{min-height:70px;font-size:24px}
+ .site .overlay .aside-note{font-size:20px}
+}
