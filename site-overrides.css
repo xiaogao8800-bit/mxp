@@ -844,3 +844,30 @@
  .site .buy>button{font-size:clamp(16px,4.4vw,24px)}
  .site .product-info{padding-bottom:14px}
 }
+
+
+/* Fixed homepage order details and separated WhatsApp contact. */
+.site{--home-order-bar-height:118px;--home-order-bar-gap:26px}
+.site main{padding-bottom:calc(var(--home-order-bar-height) + env(safe-area-inset-bottom))}
+.site .mobile-order-bar{position:fixed;z-index:14;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:var(--home-order-bar-height);padding:18px clamp(22px,4vw,54px) calc(18px + env(safe-area-inset-bottom));background:#171819;color:#f6f1e5;box-shadow:0 -4px 16px #0002}
+.site .mobile-order-copy{display:grid;gap:6px;min-width:0;line-height:1.25}
+.site .mobile-order-copy b{font-size:clamp(18px,1.5vw,26px);font-weight:800;color:#d9c394;white-space:nowrap}
+.site .mobile-order-copy span{font-size:clamp(15px,1.1vw,20px);font-weight:700;color:#f6f1e5}
+.site .mobile-order-bar>button{flex:0 0 auto;min-height:68px;padding:0 clamp(22px,2.8vw,40px);border:0;border-radius:999px;background:#cfa75f;color:#171819;font-size:clamp(18px,1.5vw,25px);font-weight:800}
+.site .floating-whatsapp{bottom:calc(var(--home-order-bar-height) + var(--home-order-bar-gap) + env(safe-area-inset-bottom))}
+@media(max-width:900px){
+ .site{--home-order-bar-height:120px;--home-order-bar-gap:28px}
+ .site .mobile-order-bar{gap:12px;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+ .site .mobile-order-copy b{font-size:clamp(16px,2.5vw,22px)}
+ .site .mobile-order-copy span{font-size:clamp(13px,2vw,18px)}
+ .site .mobile-order-bar>button{min-height:68px;padding:0 22px;font-size:clamp(16px,2.4vw,21px)}
+}
+@media(max-width:480px){
+ .site{--home-order-bar-height:94px;--home-order-bar-gap:18px}
+ .site .mobile-order-bar{gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+ .site .mobile-order-copy b{font-size:13px;letter-spacing:0}
+ .site .mobile-order-copy span{font-size:12px}
+ .site .mobile-order-bar>button{min-height:52px;padding:0 16px;font-size:15px}
+ .site .floating-whatsapp{right:12px;width:min(calc(100vw - 24px),380px);height:68px;padding:0 14px;font-size:18px;gap:10px}
+ .site .floating-whatsapp svg{width:30px;height:30px}
+}
