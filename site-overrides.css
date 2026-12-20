@@ -277,3 +277,18 @@
  .site .mobile-order-bar>button{flex:0 0 auto;min-height:42px;padding:0 18px;border:0;border-radius:24px;background:#cfa75f;color:#171819;font-size:12px;font-weight:700}
  .site .detail-main-image{aspect-ratio:1.5/1;height:auto;min-height:0}
 }
+
+/* Large, swipeable brand and category filter rails. */
+.site .filter-row.brand-filter-row{display:flex;flex-direction:row;align-items:center;gap:16px;overflow:hidden}
+.site .filter-row.category-filter-row{display:flex;flex-direction:column;align-items:stretch;gap:12px;overflow:hidden}
+.site .filter-row.brand-filter-row>span,.site .filter-row.category-filter-row>span{width:auto;flex:0 0 auto;padding:0;font-size:16px;letter-spacing:.5px}
+.site .filter-row.brand-filter-row .chips,.site .filter-row.category-filter-row .chips{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.site .filter-row.brand-filter-row .chips::-webkit-scrollbar,.site .filter-row.category-filter-row .chips::-webkit-scrollbar{display:none}
+.site .filter-row.brand-filter-row .chips button,.site .filter-row.category-filter-row .chips button{flex:0 0 auto;min-height:56px;padding:14px 22px;border:0;border-radius:0;font-size:18px;font-weight:500;color:#66665d;white-space:nowrap}
+.site .filter-row.brand-filter-row .chips button.active,.site .filter-row.category-filter-row .chips button.active{background:var(--green);color:#fff;font-weight:700}
+@media(max-width:700px){
+ .site .filter-row.brand-filter-row{gap:14px}
+ .site .filter-row.brand-filter-row>span,.site .filter-row.category-filter-row>span{font-size:16px}
+ .site .filter-row.brand-filter-row .chips,.site .filter-row.category-filter-row .chips{gap:8px}
+ .site .filter-row.brand-filter-row .chips button,.site .filter-row.category-filter-row .chips button{min-height:56px;padding:14px 20px;font-size:18px}
+}
