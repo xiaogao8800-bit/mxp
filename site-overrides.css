@@ -440,3 +440,33 @@
  .site .overlay .disclosure-toggle{min-height:60px;font-size:17px}
  .site .overlay .aside-note{font-size:15px}
 }
+
+/* Make the search and catalog filters unmistakable at a glance. */
+.site .search{width:min(810px,100%);height:84px;max-width:810px;gap:18px;padding:0 24px;border:3px solid var(--green);color:var(--green)}
+.site .search>svg{width:31px;height:31px;stroke-width:2.8}
+.site .search input{font-size:24px;font-weight:800;color:var(--ink)}
+.site .search input::placeholder{color:#51594f;opacity:1;font-weight:800}
+.site .search kbd{font-size:15px;font-weight:800;color:#52594f}
+.site .filter-row{gap:24px;padding:20px 0 22px;border-bottom:2px solid #e3dfd5}
+.site .filter-row>span{width:84px;padding-top:17px;font-size:21px;font-weight:800;letter-spacing:.2px;color:#6f7168}
+.site .brand-filter-row .chips,.site .filter-row:not(.brand-filter-row) .chips{flex-wrap:nowrap;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:3px}
+.site .chips button{min-height:74px;padding:16px 24px;border:2px solid #d8d4c9;background:transparent;color:#58594f;font-size:21px;font-weight:700;white-space:nowrap}
+.site .chips button.active{border:2px solid var(--green);background:var(--green);color:#fff;font-weight:900}
+.site .filter-controls{gap:22px;padding:18px 0;border-bottom:2px solid #e3dfd5}
+.site .filter-controls label{gap:12px;font-size:16px;font-weight:800;letter-spacing:.1px}
+.site .filter-controls select{min-height:56px;border:2px solid var(--line);padding:12px 16px;font-size:16px;font-weight:700}
+.site .filter-bottom{padding:16px 0;font-size:15px;font-weight:700}
+@media(max-width:700px){
+ .site .search{height:70px;padding:0 18px}
+ .site .search>svg{width:27px;height:27px}
+ .site .search input{font-size:20px}
+ .site .search kbd{font-size:13px}
+ .site .filter-row{gap:12px;padding:16px 0 18px}
+ .site .filter-row>span{width:auto;padding-top:8px;font-size:19px}
+ .site .brand-filter-row .chips,.site .filter-row:not(.brand-filter-row) .chips{gap:10px}
+ .site .chips button{min-height:62px;padding:13px 18px;font-size:18px}
+ .site .filter-controls{gap:12px;padding:16px 0;flex-wrap:wrap}
+ .site .filter-controls label{flex:1 1 100%;min-width:0;font-size:14px;justify-content:space-between}
+ .site .filter-controls select{max-width:none;min-width:62%;min-height:52px;padding:10px 14px;font-size:15px}
+ .site .filter-bottom{padding:13px 0;font-size:12px}
+}
