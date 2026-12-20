@@ -470,3 +470,8 @@
  .site .filter-controls select{max-width:none;min-width:62%;min-height:52px;padding:10px 14px;font-size:15px}
  .site .filter-bottom{padding:13px 0;font-size:12px}
 }
+
+/* Keep the order preview visible even when a product has no stored image. */
+.site .overlay .line>.line-preview-fallback{width:88px;height:96px;display:grid;place-items:center;flex:0 0 auto;overflow:hidden;border:2px solid var(--line);border-radius:8px;background:#e8e5dc}
+.site .overlay .line-preview-fallback .perfume{transform:scale(.58);transform-origin:center;filter:drop-shadow(6px 8px 5px #313c3028)}
+@media(max-width:700px){.site .overlay .line>.line-preview-fallback{width:68px;height:80px}.site .overlay .line-preview-fallback .perfume{transform:scale(.48)}}
