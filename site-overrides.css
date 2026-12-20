@@ -370,3 +370,25 @@
  .site .overlay .disclosure-toggle{font-size:16px;min-height:54px}
  .site .overlay .aside-note{font-size:14px}
 }
+
+/* Tighten the transition into the catalog and make search easier to spot. */
+.site .service{padding:18px 9% 16px}
+.site .service article{padding-top:8px;padding-bottom:8px}
+.site .service h3{margin:9px 0 5px}
+.site .service p{margin:0}
+.site .catalog{padding:40px 8% 64px}
+.site .section-head{margin-bottom:22px}
+.site .filters{padding-top:14px}
+.site .search{height:56px;max-width:540px;gap:14px;padding:0 17px;border:2px solid var(--green);color:var(--green)}
+.site .search>svg{width:21px;height:21px;stroke-width:2.4}
+.site .search input{font-size:16px;font-weight:700;color:var(--ink)}
+.site .search input::placeholder{color:#5f675d;opacity:1;font-weight:700}
+.site .search kbd{font-size:11px;font-weight:700;color:#666d61}
+@media(max-width:700px){
+ .site .service{padding:12px 7% 10px}
+ .site .service article,.site .service article:first-child{padding:13px 0}
+ .site .catalog{padding:32px 5% 48px}
+ .site .section-head{margin-bottom:18px}
+ .site .search{width:100%;max-width:none;height:54px}
+ .site .search input{font-size:15px}
+}
