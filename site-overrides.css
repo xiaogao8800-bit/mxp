@@ -322,3 +322,51 @@
  .site .floating-whatsapp{right:20px;bottom:calc(clamp(84px,16vw,136px) + 28px + env(safe-area-inset-bottom));width:min(72vw,540px);height:clamp(76px,14vw,120px);display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;font-size:clamp(20px,4vw,30px);gap:16px;z-index:15;white-space:nowrap}
  .site .floating-whatsapp svg{width:clamp(28px,5.5vw,46px);height:clamp(28px,5.5vw,46px);flex:0 0 auto}
 }
+
+/* Make the order drawer clear and easy to use. */
+.site .overlay aside{width:min(680px,100%);padding:clamp(28px,5vw,56px)}
+.site .overlay .close{right:clamp(20px,4vw,42px);top:clamp(18px,3vw,32px);width:48px;height:48px;display:grid;place-items:center}
+.site .overlay .close svg{width:32px;height:32px;stroke-width:2.3}
+.site .overlay aside>.eyebrow{font-size:14px;letter-spacing:2px;font-weight:800}
+.site .overlay h2{font:800 clamp(44px,7vw,68px)/1.08 var(--heading-font);margin:20px 0}
+.site .overlay aside>p{font-size:17px;font-weight:700;padding-bottom:22px}
+.site .overlay .line{gap:14px;padding:22px 0;font-size:18px;font-weight:700}
+.site .overlay .line>img{width:68px;height:74px}
+.site .overlay .line>span{min-width:0;font-size:18px;font-weight:700}
+.site .overlay .line small{font-size:14px;font-weight:500;line-height:1.4}
+.site .overlay .line>div{gap:10px}
+.site .overlay .line>div button{width:42px;height:42px;font-size:18px}
+.site .overlay .line input{width:34px;font-size:18px;font-weight:700}
+.site .overlay .line .remove{width:38px;height:38px}
+.site .overlay .line .remove svg{width:20px;height:20px}
+.site .overlay .clear-order{margin-top:12px;padding:0 0 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);font-size:15px;font-weight:700}
+.site .overlay .subtotal{padding:20px 0;font-size:17px;font-weight:700}
+.site .overlay .subtotal b{font-size:18px;font-weight:800}
+.site .overlay .subtotal.grand{font-size:21px;font-weight:800}
+.site .overlay .subtotal.grand b{font-size:21px;font-weight:900}
+.site .overlay .send{min-height:68px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font-size:17px;font-weight:800}
+.site .overlay .send svg{width:22px;height:22px}
+.site .overlay a.send{display:flex;text-decoration:none;background:#59765b;color:white}
+.site .overlay .disclosure-toggle{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding:16px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:17px;font-weight:700}
+.site .overlay .aside-note{font-size:15px;line-height:1.75;font-weight:500}
+@media(max-width:700px){
+ .site .overlay aside{width:100%;padding:30px 22px 28px}
+ .site .overlay .close{right:16px;top:14px;width:44px;height:44px}
+ .site .overlay .close svg{width:28px;height:28px}
+ .site .overlay aside>.eyebrow{font-size:12px}
+ .site .overlay h2{font-size:clamp(42px,11vw,54px);margin:20px 0}
+ .site .overlay aside>p{font-size:16px}
+ .site .overlay .line{display:grid;grid-template-columns:58px minmax(72px,1fr) 112px 30px;gap:8px;padding:18px 0}
+ .site .overlay .line>img{width:58px;height:66px}
+ .site .overlay .line>span{font-size:15px}
+ .site .overlay .line small{font-size:12px}
+ .site .overlay .line>div{gap:5px}
+ .site .overlay .line>div button{width:32px;height:36px}
+ .site .overlay .line input{width:28px;font-size:16px}
+ .site .overlay .line .remove{width:30px;height:34px}
+ .site .overlay .subtotal{font-size:16px;padding:16px 0}
+ .site .overlay .subtotal.grand,.site .overlay .subtotal.grand b{font-size:19px}
+ .site .overlay .send{min-height:60px;font-size:15px;margin-top:14px}
+ .site .overlay .disclosure-toggle{font-size:16px;min-height:54px}
+ .site .overlay .aside-note{font-size:14px}
+}
