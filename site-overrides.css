@@ -475,3 +475,25 @@
 .site .overlay .line>.line-preview-fallback{width:88px;height:96px;display:grid;place-items:center;flex:0 0 auto;overflow:hidden;border:2px solid var(--line);border-radius:8px;background:#e8e5dc}
 .site .overlay .line-preview-fallback .perfume{transform:scale(.58);transform-origin:center;filter:drop-shadow(6px 8px 5px #313c3028)}
 @media(max-width:700px){.site .overlay .line>.line-preview-fallback{width:68px;height:80px}.site .overlay .line-preview-fallback .perfume{transform:scale(.48)}}
+
+/* Apply the approved whole-card product preview across the catalog. */
+.site .product{border:2px solid #d2ccbf;border-radius:22px;background:var(--paper);overflow:hidden}
+.site .product-image{border-radius:20px 20px 0 0}
+.site .product-image .stock{left:12px;right:auto;top:40px}
+.site .product-image .photo-count{left:12px;right:auto;bottom:12px}
+.site .product-info .brand{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,2.4vw,22px);font-weight:800;line-height:1.2;color:#77715f}
+.site .product-info .brand span{float:none;font-size:inherit;font-weight:900;color:#898373}
+.site .product-name-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.site .product-name-row .product-title{width:auto;flex:0 1 auto}
+.site .product-name-row .product-title h3{min-height:0;margin:4px 0;font-size:clamp(19px,3.7vw,28px);font-weight:900;line-height:1.18;color:#191919}
+.site .product-name-row .meta{flex:0 1 auto;min-height:0;font-size:clamp(14px,2.5vw,18px);font-weight:600;line-height:1.25;color:#77766e}
+@media(max-width:700px){
+ .site .product{border-width:2px;border-radius:18px}
+ .site .product-image{border-radius:16px 16px 0 0}
+ .site .product-image .stock{left:9px;right:auto;top:36px}
+ .site .product-image .photo-count{left:9px;right:auto;bottom:9px}
+ .site .product-info .brand{font-size:clamp(15px,4.2vw,19px)}
+ .site .product-name-row{gap:0 7px}
+ .site .product-name-row .product-title h3{font-size:clamp(17px,4.7vw,22px)}
+ .site .product-name-row .meta{font-size:clamp(12px,3.4vw,15px)}
+}
