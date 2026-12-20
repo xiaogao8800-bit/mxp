@@ -311,3 +311,14 @@
  .site .buy>button{font-size:clamp(14px,3.5vw,18px)}
  .site .card-stepper input{font-size:16px}
 }
+
+/* Keep manager contact visually separate from the fixed order bar. */
+@media(max-width:700px){
+ .site .mobile-order-bar{min-height:clamp(84px,16vw,136px);padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
+ .site .mobile-order-copy{gap:6px;font-size:clamp(14px,2.5vw,20px)}
+ .site .mobile-order-copy b{font-size:clamp(15px,2.8vw,21px)}
+ .site .mobile-order-copy span{font-size:clamp(12px,2.2vw,17px)}
+ .site .mobile-order-bar>button{min-height:clamp(56px,10vw,84px);padding:0 clamp(18px,3vw,32px);font-size:clamp(14px,2.4vw,20px)}
+ .site .floating-whatsapp{right:20px;bottom:calc(clamp(84px,16vw,136px) + 28px + env(safe-area-inset-bottom));width:min(72vw,540px);height:clamp(76px,14vw,120px);display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;font-size:clamp(20px,4vw,30px);gap:16px;z-index:15;white-space:nowrap}
+ .site .floating-whatsapp svg{width:clamp(28px,5.5vw,46px);height:clamp(28px,5.5vw,46px);flex:0 0 auto}
+}
