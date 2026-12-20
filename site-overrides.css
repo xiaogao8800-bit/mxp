@@ -392,3 +392,51 @@
  .site .search{width:100%;max-width:none;height:54px}
  .site .search input{font-size:15px}
 }
+
+/* Enlarge and strengthen the order drawer while leaving cart state untouched. */
+.site .overlay aside{width:min(760px,100%);padding:clamp(32px,5.2vw,64px)}
+.site .overlay h2{font-size:clamp(54px,8vw,78px);font-weight:900;margin:24px 0}
+.site .overlay aside>.eyebrow{font-size:15px;font-weight:900;letter-spacing:2.3px}
+.site .overlay aside>p{font-size:19px;font-weight:800;padding-bottom:26px}
+.site .overlay .line{gap:16px;padding:26px 0;font-size:20px;font-weight:800}
+.site .overlay .line>img{width:88px;height:96px;object-fit:cover}
+.site .overlay .line>span{font-size:20px;font-weight:800}
+.site .overlay .line small{font-size:15px;font-weight:600;line-height:1.5}
+.site .overlay .line>div{gap:10px}
+.site .overlay .line>div button{width:48px;height:48px;font-size:21px;font-weight:800}
+.site .overlay .line input{width:42px;font-size:20px;font-weight:800}
+.site .overlay .line .remove{width:42px;height:42px}
+.site .overlay .line .remove svg{width:22px;height:22px;stroke-width:2.5}
+.site .overlay .clear-order{font-size:17px;font-weight:800;padding:10px 0}
+.site .overlay .subtotal{padding:22px 0;font-size:19px;font-weight:800}
+.site .overlay .subtotal b{font-size:21px;font-weight:900}
+.site .overlay .subtotal.grand,.site .overlay .subtotal.grand b{font-size:24px;font-weight:900}
+.site .overlay .send{min-height:78px;font-size:19px;font-weight:900;letter-spacing:.2px}
+.site .overlay .send svg{width:26px;height:26px;stroke-width:2.5}
+.site .overlay .disclosure-toggle{min-height:66px;font-size:19px;font-weight:800}
+.site .overlay .aside-note{font-size:17px;font-weight:600}
+@media(max-width:700px){
+ .site .overlay aside{width:100%;padding:28px 18px 30px}
+ .site .overlay .close{width:48px;height:48px}
+ .site .overlay .close svg{width:30px;height:30px;stroke-width:2.6}
+ .site .overlay aside>.eyebrow{font-size:13px}
+ .site .overlay h2{font-size:clamp(46px,13vw,62px);margin:22px 0}
+ .site .overlay aside>p{font-size:17px;padding-bottom:22px}
+ .site .overlay .line{grid-template-columns:68px minmax(50px,1fr) 116px 24px;gap:6px;padding:22px 0}
+ .site .overlay .line>img{width:68px;height:80px}
+ .site .overlay .line>span{font-size:17px}
+ .site .overlay .line small{font-size:13px;font-weight:600}
+ .site .overlay .line>div{gap:4px}
+ .site .overlay .line>div button{width:40px;height:42px;font-size:19px}
+ .site .overlay .line input{width:32px;font-size:19px;font-weight:800}
+ .site .overlay .line .remove{width:28px;height:34px}
+ .site .overlay .line .remove svg{width:20px;height:20px}
+ .site .overlay .clear-order{font-size:16px}
+ .site .overlay .subtotal{font-size:17px;padding:18px 0}
+ .site .overlay .subtotal b{font-size:19px}
+ .site .overlay .subtotal.grand,.site .overlay .subtotal.grand b{font-size:22px}
+ .site .overlay .send{min-height:70px;font-size:17px}
+ .site .overlay .send svg{width:24px;height:24px}
+ .site .overlay .disclosure-toggle{min-height:60px;font-size:17px}
+ .site .overlay .aside-note{font-size:15px}
+}
